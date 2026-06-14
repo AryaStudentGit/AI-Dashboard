@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexus Insights</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- AMBIENT BACKGROUND BLOBS -->
+  <div class="bg-orb orb-1" aria-hidden="true"></div>
+  <div class="bg-orb orb-2" aria-hidden="true"></div>
+  <div class="bg-orb orb-3" aria-hidden="true"></div>
+
+  <div class="app-shell">
+
+    <!-- ═══════════════════════════════════════
+         TOPBAR HEADER
+    ═══════════════════════════════════════ -->
+    <header class="topbar">
+      <div class="topbar-brand">
+        <div class="brand-icon">
+          <i class="fa-solid fa-brain"></i>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">Nexus Insights<span class="brand-ai">AI</span></span>
+          <span class="brand-tagline">Business Performance Core</span>
+        </div>
+      </div>
+
+      <nav class="tab-nav" role="tablist">
+        <button class="tab-btn active" role="tab" aria-selected="true" data-tab="tab-analytics">
+          <i class="fa-solid fa-chart-simple"></i>
+          <span>AI Analytics</span>
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-tableau">
+          <i class="fa-solid fa-square-poll-vertical"></i>
+          <span>Tableau Exploration</span>
+        </button>
+      </nav>
+
+      <div class="topbar-status">
+        <div class="status-dot"></div>
+        <span>Groq <span class="mono">llama3-8b</span> Online</span>
+      </div>
+    </header>
+
+    <!-- ═══════════════════════════════════════
+         AI-GENERATED NARRATIVE TITLE BANNER
+    ═══════════════════════════════════════ -->
+    <div class="narrative-banner">
+      <div class="narrative-eyebrow">
+        <i class="fa-solid fa-wand-magic-sparkles"></i>
+        AI-Generated Executive Summary
+      </div>
+      <h1 class="narrative-title" id="narrative-title">Memuat judul narasi dari AI…</h1>
+    </div>
+
+    <!-- ═══════════════════════════════════════
+         TAB CONTENT: AI ANALYTICS
+    ═══════════════════════════════════════ -->
+    <main id="tab-analytics" class="tab-content active" role="tabpanel">
+
+      <!-- FILTER PANEL -->
+      <section class="filter-panel" aria-label="Filter Data">
+        <div class="filter-label"><i class="fa-solid fa-sliders"></i> Filter</div>
+        <div class="filters-row">
+          <div class="filter-group">
+            <label for="filter-date"><i class="fa-solid fa-calendar-days"></i> Order Date</label>
+            <select id="filter-date">
+              <option value="all">All Years (2001–2004)</option>
+              <option value="2001">2001</option>
+              <option value="2002">2002</option>
+              <option value="2003">2003</option>
+              <option value="2004">2004</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="filter-category"><i class="fa-solid fa-tags"></i> Category</label>
+            <select id="filter-category">
+              <option value="all">All Categories</option>
+              <option value="Bikes">Bikes</option>
+              <option value="Accessories">Accessories</option>
+              <option value="Clothing">Clothing</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="filter-segment"><i class="fa-solid fa-layer-group"></i> Segment</label>
+            <select id="filter-segment">
+              <option value="all">All Segments</option>
+              <option value="Shop">Shop</option>
+              <option value="Individu">Individual</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="filter-territory"><i class="fa-solid fa-earth-americas"></i> Territory</label>
+            <select id="filter-territory">
+              <option value="all">All Territories</option>
+              <option value="Northwest">Northwest</option>
+              <option value="Southeast">Southeast</option>
+              <option value="Southwest">Southwest</option>
+              <option value="Canada">Canada</option>
+              <option value="Germany">Germany</option>
+              <option value="United Kingdom">United Kingdom</option>
+            </select>
+          </div>
+          <button class="btn-reset-filters" id="btn-reset-filters" title="Reset semua filter">
+            <i class="fa-solid fa-rotate-left"></i> Reset
+          </button>
+        </div>
+      </section>
+
+      <!-- DASHBOARD BODY: MAIN + SIDEBAR -->
+      <div class="dashboard-layout">
+
+        <!-- ─── LEFT: MAIN ANALYTICS ─── -->
+        <div class="main-panel">
+
+          <!-- 5 KPI CARDS -->
+          <section class="kpi-grid" aria-label="Key Performance Indicators">
+            <div class="kpi-card" id="kpi-sales-card">
+              <div class="kpi-icon kpi-blue"><i class="fa-solid fa-dollar-sign"></i></div>
+              <div class="kpi-body">
+                <div class="kpi-label">Total Sales</div>
+                <div class="kpi-value" id="kpi-sales">$5,875,870</div>
+                <div class="kpi-sub">Pendapatan kotor retail</div>
+              </div>
+            </div>
+            <div class="kpi-card" id="kpi-profit-card">
+              <div class="kpi-icon kpi-green"><i class="fa-solid fa-arrow-trend-up"></i></div>
+              <div class="kpi-body">
+                <div class="kpi-label">Total Profit</div>
+                <div class="kpi-value" id="kpi-profit">$1,309,172</div>
+                <div class="kpi-sub">Keuntungan bersih</div>
+              </div>
+            </div>
+            <div class="kpi-card" id="kpi-margin-card">
+              <div class="kpi-icon kpi-violet"><i class="fa-solid fa-percent"></i></div>
+              <div class="kpi-body">
+                <div class="kpi-label">Profit Margin</div>
+                <div class="kpi-value" id="kpi-margin">22.3%</div>
+                <div class="kpi-sub">Rasio efisiensi margin</div>
+              </div>
+            </div>
+            <div class="kpi-card" id="kpi-qty-card">
+              <div class="kpi-icon kpi-amber"><i class="fa-solid fa-box"></i></div>
+              <div class="kpi-body">
+                <div class="kpi-label">Qty Sold</div>
+                <div class="kpi-value" id="kpi-qty">60,260</div>
+                <div class="kpi-sub">Unit terjual</div>
+              </div>
+            </div>
+            <div class="kpi-card" id="kpi-orders-card">
+              <div class="kpi-icon kpi-cyan"><i class="fa-solid fa-receipt"></i></div>
+              <div class="kpi-body">
+                <div class="kpi-label">Total Orders</div>
+                <div class="kpi-value" id="kpi-orders">30,317</div>
+                <div class="kpi-sub">Volume transaksi</div>
+              </div>
+            </div>
+          </section>
+
+          <!-- CHARTS ROW 1: Bar + Scatter -->
+          <div class="charts-grid-2">
+
+            <div class="chart-card">
+              <div class="chart-header">
+                <h2 class="chart-title">
+                  <i class="fa-solid fa-chart-bar"></i>
+                  Sales &amp; Profit by Category
+                </h2>
+                <div class="chart-legend-inline">
+                  <span class="legend-dot blue"></span>Sales
+                  <span class="legend-dot green"></span>Profit
+                </div>
+              </div>
+              <div id="category-chart" class="chart-area"></div>
+            </div>
+
+            <div class="chart-card">
+              <div class="chart-header">
+                <h2 class="chart-title">
+                  <i class="fa-solid fa-braille"></i>
+                  Scatter Plot: Sales vs Profit
+                </h2>
+                <span class="badge-critical"><i class="fa-solid fa-triangle-exclamation"></i> Outlier Aktif</span>
+              </div>
+              <div id="outlier-chart" class="chart-area"></div>
+            </div>
+
+          </div>
+
+          <!-- CHARTS ROW 2: Regional + Table -->
+          <div class="charts-grid-2">
+
+            <div class="chart-card">
+              <div class="chart-header">
+                <h2 class="chart-title">
+                  <i class="fa-solid fa-map-location-dot"></i>
+                  Profitabilitas per Wilayah
+                </h2>
+              </div>
+              <div class="regional-bars" id="regional-bars">
+                <div class="hbar-row">
+                  <div class="hbar-label">Northwest (US)</div>
+                  <div class="hbar-track"><div class="hbar-fill green" id="region-1" style="width:90%"><span class="hbar-val" id="rv-1">$421K</span></div></div>
+                </div>
+                <div class="hbar-row">
+                  <div class="hbar-label">Canada</div>
+                  <div class="hbar-track"><div class="hbar-fill green" id="region-2" style="width:75%"><span class="hbar-val" id="rv-2">$310K</span></div></div>
+                </div>
+                <div class="hbar-row">
+                  <div class="hbar-label">Southwest (US)</div>
+                  <div class="hbar-track"><div class="hbar-fill blue" id="region-3" style="width:55%"><span class="hbar-val" id="rv-3">$215K</span></div></div>
+                </div>
+                <div class="hbar-row">
+                  <div class="hbar-label">Germany (EU)</div>
+                  <div class="hbar-track"><div class="hbar-fill red" id="region-4" style="width:15%"><span class="hbar-val" id="rv-4">$35K</span></div></div>
+                </div>
+                <div class="hbar-row">
+                  <div class="hbar-label">United Kingdom</div>
+                  <div class="hbar-track"><div class="hbar-fill blue" id="region-5" style="width:35%"><span class="hbar-val" id="rv-5">$128K</span></div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="chart-card">
+              <div class="chart-header">
+                <h2 class="chart-title">
+                  <i class="fa-solid fa-trophy"></i>
+                  Top Product by Profit
+                </h2>
+              </div>
+              <div class="table-wrapper">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Produk</th>
+                      <th>Kategori</th>
+                      <th>Net Profit</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="product-table-body">
+                    <tr>
+                      <td>Mountain-200 Black</td>
+                      <td>Bikes</td>
+                      <td class="profit-pos">+$284,500</td>
+                      <td><span class="badge success">Top Leader</span></td>
+                    </tr>
+                    <tr>
+                      <td>Road-150 Red</td>
+                      <td>Bikes</td>
+                      <td class="profit-pos">+$192,100</td>
+                      <td><span class="badge success">High Growth</span></td>
+                    </tr>
+                    <tr>
+                      <td>Patch Kit/8 Patches</td>
+                      <td>Accessories</td>
+                      <td class="profit-blue">+$45,200</td>
+                      <td><span class="badge neutral">Volume Driver</span></td>
+                    </tr>
+                    <tr class="row-anomaly">
+                      <td>AWC Logo Cap</td>
+                      <td>Clothing</td>
+                      <td class="profit-neg">-$1,037</td>
+                      <td><span class="badge critical">Anomali Loss</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- TREND LINE CHART -->
+          <div class="chart-card chart-wide">
+            <div class="chart-header">
+              <h2 class="chart-title">
+                <i class="fa-solid fa-chart-line"></i>
+                Tren Performa Bulanan — Sales &amp; Profit
+              </h2>
+              <div class="chart-legend-inline">
+                <span class="legend-dot blue"></span>Sales
+                <span class="legend-dot green"></span>Profit
+              </div>
+            </div>
+            <div id="trend-chart" class="chart-area chart-area-wide"></div>
+          </div>
+
+          <!-- ANOMALY DETECTOR PANEL -->
+          <div class="chart-card anomaly-card">
+            <div class="chart-header">
+              <h2 class="chart-title">
+                <span class="eyebrow-tag conflict">CONFLICT</span>
+                Sistem Deteksi Anomali — Z-Score Statistical
+              </h2>
+              <span id="anomaly-count-badge" class="badge-critical">
+                <i class="fa-solid fa-radar"></i> Memuat…
+              </span>
+            </div>
+            <div id="alert-list-container" class="anomaly-list">
+              <div class="anomaly-loading">
+                <i class="fa-solid fa-spinner fa-spin"></i> Menjalankan analisis statistik…
+              </div>
+            </div>
+          </div>
+
+          <!-- SCR NARRATIVE ZONES -->
+          <div class="scr-grid">
+            <div class="scr-card setup">
+              <div class="scr-eyebrow">SETUP</div>
+              <div class="scr-icon"><i class="fa-solid fa-binoculars"></i></div>
+              <p class="scr-text" id="setup-desc">AI sedang membaca data operasional toko…</p>
+            </div>
+            <div class="scr-card conflict">
+              <div class="scr-eyebrow">CONFLICT</div>
+              <div class="scr-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+              <p class="scr-text" id="conflict-desc">AI sedang mengidentifikasi anomali margin…</p>
+            </div>
+            <div class="scr-card resolution">
+              <div class="scr-eyebrow">RESOLUTION</div>
+              <div class="scr-icon"><i class="fa-solid fa-lightbulb"></i></div>
+              <p class="scr-text" id="resolution-desc">AI sedang merumuskan rekomendasi taktis…</p>
+            </div>
+          </div>
+
+        </div><!-- /main-panel -->
+
+        <!-- ─── RIGHT: AI SIDEBAR ─── -->
+        <aside class="ai-sidebar" aria-label="AI Resolution Room">
+          <div class="sidebar-header">
+            <div class="sidebar-badge">Resolution Room</div>
+            <h2 class="sidebar-title">
+              <i class="fa-solid fa-wand-magic-sparkles"></i>
+              AI Analyst
+            </h2>
+            <div class="sidebar-engine">
+              <i class="fa-solid fa-microchip"></i>
+              <span>Groq</span>
+              <span class="mono engine-model">llama3-8b-8192</span>
+            </div>
+          </div>
+
+          <div class="chat-history" id="chat-history-box">
+            <div class="ai-message-bubble">
+              <div class="msg-avatar"><i class="fa-solid fa-robot"></i></div>
+              <div class="msg-content">
+                <strong>AI Analyst</strong>
+                <p>Selamat datang di Resolution Room. Saya telah memuat konteks data dashboard ini. Tanyakan apa saja tentang performa toko — anomali, wilayah, produk, atau strategi margin!</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="quick-prompts">
+            <div class="quick-label">Pertanyaan Cepat</div>
+            <div class="quick-grid">
+              <button class="quick-btn" data-prompt="Berapa profitabilitas berdasarkan wilayah?">
+                <i class="fa-solid fa-map-pin"></i> Profitabilitas Wilayah
+              </button>
+              <button class="quick-btn" data-prompt="Tampilkan produk dengan profit tertinggi dan terendah">
+                <i class="fa-solid fa-trophy"></i> Top &amp; Bottom Product
+              </button>
+              <button class="quick-btn" data-prompt="Mengapa sales besar tapi profit kecil?">
+                <i class="fa-solid fa-circle-question"></i> Paradoks Omzet
+              </button>
+              <button class="quick-btn" data-prompt="Apa rekomendasi strategis untuk meningkatkan margin?">
+                <i class="fa-solid fa-lightbulb"></i> Rekomendasi Strategi
+              </button>
+            </div>
+          </div>
+
+          <div class="chat-input-area">
+            <textarea id="chat-input" placeholder="Tanya AI tentang data dashboard…" rows="2"></textarea>
+            <button id="chat-send-btn" class="send-btn">
+              <i class="fa-solid fa-paper-plane"></i>
+            </button>
+          </div>
+        </aside>
+
+      </div><!-- /dashboard-layout -->
+    </main>
+
+    <!-- ═══════════════════════════════════════
+         TAB CONTENT: TABLEAU
+    ═══════════════════════════════════════ -->
+    <main id="tab-tableau" class="tab-content" role="tabpanel" hidden>
+      <div class="tableau-wrapper">
+        <div class="tableau-header">
+          <span class="eyebrow-tag">Tableau Macro Interface</span>
+          <h2>Analisis Tren Makro Bisnis &amp; Performa Retail</h2>
+          <p>Visualisasi pelengkap tingkat eksekutif untuk memetakan dinamika performa komersial komprehensif.</p>
+        </div>
+        <div class="tableau-embed">
+          <div class="tableau-embed">
+            <div class='tableauPlaceholder' id='viz1781427537981' style='position: relative'><noscript><a href='#'><img alt='Dashboard 1 ' src='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;AI&#47;AIDashboard_17814236126390&#47;Dashboard1&#47;1_rss.png' style='border: none' /></a></noscript><object class='tableauViz'  style='display:none;'><param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' /> <param name='embed_code_version' value='3' /> <param name='site_root' value='' /><param name='name' value='AIDashboard_17814236126390&#47;Dashboard1' /><param name='tabs' value='no' /><param name='toolbar' value='yes' /><param name='static_image' value='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;AI&#47;AIDashboard_17814236126390&#47;Dashboard1&#47;1.png' /> <param name='animate_transition' value='yes' /><param name='display_static_image' value='yes' /><param name='display_spinner' value='yes' /><param name='display_overlay' value='yes' /><param name='display_count' value='yes' /><param name='language' value='en-US' /></object></div>                
+            <script type='text/javascript'>                    
+              var divElement = document.getElementById('viz1781427537981');                    
+              var vizElement = divElement.getElementsByTagName('object')[0];                    
+              if ( divElement.offsetWidth > 800 ) { vizElement.style.width='1000px';vizElement.style.height='827px';} else if ( divElement.offsetWidth > 500 ) { vizElement.style.width='1000px';vizElement.style.height='827px';} else { vizElement.style.width='100%';vizElement.style.height='1527px';}                     
+              var scriptElement = document.createElement('script');                    
+              scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';                    
+              vizElement.parentNode.insertBefore(scriptElement, vizElement);                
+            </script>
+          </div>
+          <script type="text/javascript">
+            var divElement = document.getElementById('viz1781343725999');
+            var vizElement = divElement.getElementsByTagName('object')[0];
+            vizElement.style.width = '100%';
+            vizElement.style.height = '827px';
+            var scriptElement = document.createElement('script');
+            scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+            vizElement.parentNode.insertBefore(scriptElement, vizElement);
+          </script>
+        </div>
+      </div>
+    </main>
+
+  </div><!-- /app-shell -->
+
+  <!-- D3.js -->
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <!-- Main unified script -->
+  <script src="main.js"></script>
+
+  <footer style="text-align: center; padding: 40px 20px; color: #64748b; font-size: 0.85rem; border-top: 1px solid rgba(255,255,255,0.05); margin-top: 40px;">
+    <p>Developed by <strong>Arya Kusuma Negara</strong></p>
+    <p style="font-size: 0.75rem; opacity: 0.7;">EAS — Information Systems Project 2026</p>
+</footer>
+
+</body>
+</html>
